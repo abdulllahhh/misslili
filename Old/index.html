@@ -283,6 +283,8 @@ const ITEMS=[];MENU.forEach((c,ci)=>c.items.forEach(i=>{
   else ITEMS.push({id:ITEMS.length,ci,n:i[0],d:i[1],p:i[2]});
 }));
 const KEY="misslili-order-v1";
+const sel={};let cat=-1,tip=0;
+
 try{
   const s=JSON.parse(localStorage.getItem(KEY)||"{}");
   Object.keys(s.sel||{}).forEach(k=>{if(ITEMS[k]&&s.sel[k]>0)sel[k]=Math.min(99,+s.sel[k])});
