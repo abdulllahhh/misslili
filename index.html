@@ -106,6 +106,10 @@ h2{font-family:"Aref Ruqaa",serif;font-size:24px;margin:0;padding:10px 78px 0 18
   .search{padding-right:0}
 }
 @media (max-width:820px){.grp{margin:12px 12px 0 70px}}
+.links{display:flex;gap:8px;margin:10px 78px 0 18px}
+.links a{flex:1;text-align:center;padding:8px;border:2px solid var(--accent);border-radius:8px;color:var(--accent);font-weight:700;text-decoration:none}
+.links a:hover,.links a:focus-visible{background:var(--accent);color:#fff}
+@media (max-width:820px){.links{margin:10px 12px 0 70px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{
   body{background:#fff}.wrap,.toast,.bar{display:none!important}
@@ -136,6 +140,10 @@ h2{font-family:"Aref Ruqaa",serif;font-size:24px;margin:0;padding:10px 78px 0 18
     <div class="spiral" aria-hidden="true"></div>
     <div class="head"><h1>مطعم وبار الآنسة لي لي</h1><p class="sub">مطعم وبار آسيوي – الطعام والمشروبات</p></div>
     <div class="note">الأسعار بالجنيه المصري (ج.م) وشاملة رسوم الخدمة والضرائب المطبقة.</div>
+    <nav class="links" aria-label="روابط المنيو">
+  <a href="https://abdulllahhh.github.io/misslili/MissliliMaster/" target="_blank" rel="noopener">النسخة الرئيسية الكاملة</a>
+  <a href="https://abdulllahhh.github.io/misslili/Old/" target="_blank" rel="noopener">النسخة القديمة</a>
+</nav>
     <div class="search"><input id="q" type="search" placeholder="ابحث باسم الطبق أو مكوناته…" aria-label="بحث"></div>
     <div class="grp" id="grp"><button data-g="0">الطعام</button><button data-g="1">المشروبات</button></div>
     <div class="tabs" id="tabs"></div>
