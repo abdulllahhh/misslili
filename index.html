@@ -271,7 +271,13 @@ const ITEMS=[];MENU.forEach((c,ci)=>c.items.forEach(i=>{
   if(Array.isArray(i[2]))i[2].forEach((v,k)=>ITEMS.push({id:ITEMS.length,ci,n:i[0]+" – "+v[0],d:k?"":i[1],p:v[1]}));
   else ITEMS.push({id:ITEMS.length,ci,n:i[0],d:i[1],p:i[2]});
 }));
-const sel={};let cat=-1,tip=0;
+const KEY="misslili-order-v1";
+try{
+  const s=JSON.parse(localStorage.getItem(KEY)||"{}");
+  Object.keys(s.sel||{}).forEach(k=>{if(ITEMS[k]&&s.sel[k]>0)sel[k]=Math.min(99,+s.sel[k])});
+  if([0,5,10,15].includes(s.tip))tip=s.tip;
+}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({sel,tip}))}catch(e){}}
 const $=id=>document.getElementById(id);
 const fmt=n=>Number(n).toLocaleString("ar-EG",{maximumFractionDigits:2});
 const money=n=>fmt(n)+" ج.م";
@@ -320,6 +326,7 @@ function render(){
   $("sub").textContent=money(T.sub);$("tipv").textContent=money(T.t);$("grand").textContent=money(T.g);
   $("barn").textContent=T.n?fmt(T.n)+" صنف":"الحساب";$("bart").textContent=money(T.g);
   $("tips").innerHTML=[0,5,10,15].map(p=>`<button data-t="${p}" aria-pressed="${p===tip}">${p?fmt(p)+"٪":"بدون"}</button>`).join("");
+  save();
 }
 function setQ(id,q){q=Math.max(0,Math.min(99,q));if(q)sel[id]=q;else delete sel[id];syncRow(id);render()}
 
